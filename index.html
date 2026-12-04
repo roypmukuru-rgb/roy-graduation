@@ -3,34 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
 <title>Roy's Graduation Celebration</title>
-<meta property="og:title" content="Roy's Graduation Celebration">
-<meta property="og:description" content="Welcome note, program, photos and a thank-you message. 5th December 2026, Oak Place, Mazeras Hall.">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{--red:#b3121f;--red2:#d81f2e;--black:#0b0b0b;--ink:#141414;--gold:#c9a24a;--gold2:#e8cf8a;--white:#fff;--soft:#faf7f0;--muted:#5d5a52}
+:root{--black:#0b0b0b;--ink:#141414;--gold:#c9a24a;--gold2:#e8cf8a;--gold3:#9c7a2e;--white:#fff;--soft:#faf7f0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none;user-drag:none}
 h1,h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(32px,5vw,46px)}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
 .wrap{max-width:1100px;margin:0 auto}
 .band{padding:clamp(44px,6vw,84px) max(5vw,18px)}
-img{display:block;max-width:100%}
 .logo{display:inline-block;background:var(--gold);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .rule{height:2px;width:120px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+[hidden]{display:none!important}
+@media print{body{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
+.gate{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(80% 60% at 50% 20%,#2a2010 0%,var(--black) 65%);color:#fff;padding:32px 22px}
+.gate .logo{width:110px;height:110px}
+.gate h1{font-size:clamp(34px,6vw,48px);margin-top:18px}
+.gate h1 .script{display:block;color:var(--gold);font-size:1.5em}
+.gate p{color:#d8d1c0;max-width:34ch;margin:16px auto 0;font-size:17px}
+.gate svg{width:64px;height:64px;color:var(--gold);margin-top:26px}
+</style>
+<div class="gate" id="gate">
+<span class="logo" aria-hidden="true"></span>
+<h1><span class="script">Roy's</span>Graduation Celebration</h1>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+<p id="gatemsg">This page is for invited guests. Please scan the QR code at the venue to open it.</p>
+</div>
+
+<div id="app" hidden>
+<style>
 .nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
 .nav .wrap{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px 10px;align-items:center}
 .nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover,.nav a:focus-visible{background:var(--red);outline:none}
+.nav a:hover,.nav a:focus-visible{background:var(--gold);color:var(--black);outline:none}
 .nav .home{padding:6px 10px}.nav .home .logo{width:30px;height:30px}
 @media(max-width:600px){.nav a{font-size:13px;padding:10px 9px}}
 </style>
@@ -41,19 +59,19 @@ img{display:block;max-width:100%}
 
 <style>
 .cover{position:relative;background:radial-gradient(90% 70% at 75% 10%,#2a2010 0%,var(--black) 60%);color:#fff;overflow:hidden}
-.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3))}
 .cover .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .cover .mark{width:96px;height:96px;margin-bottom:14px}
 .kick{font-size:15px;color:var(--gold2);margin:0 0 6px;letter-spacing:.02em}
 .cover h1{font-size:clamp(40px,6vw,60px)}
-.cover h1 .script{display:block;font-size:clamp(80px,13vw,140px);line-height:.95;color:var(--gold);text-shadow:0 3px 0 var(--red)}
+.cover h1 .script{display:block;font-size:clamp(80px,13vw,140px);line-height:.95;color:var(--gold)}
 .lead{font-size:17px;color:#e9e4d8;max-width:46ch;margin:18px 0 22px}
 .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .facts li{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(201,162,74,.45);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.03)}
 .facts svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--gold)}
 .facts b{display:block;font-weight:600}
 .facts span{color:#cfc8b6;font-size:14px}
-.frame{position:relative;border-radius:220px 220px 18px 18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 2px var(--red),0 30px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#000}
+.frame{position:relative;border-radius:220px 220px 18px 18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 2px var(--black),0 0 0 3px var(--gold3),0 30px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#000}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .rise{animation:rise .9s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -71,15 +89,15 @@ img{display:block;max-width:100%}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Oak Place, Mazeras Hall</b><span>Kigwa Rd, Garden Estate</span></div></li>
 </ul>
 </div>
-<div class="frame rise" style="animation-delay:.15s"><img src="g05.jpg" alt="Roy in his graduation gown holding a bouquet of roses"></div>
+<div class="frame rise" style="animation-delay:.15s"><img id="heroimg" alt="Roy in his graduation gown holding his diploma"></div>
 </div>
 </header>
 
 <style>
 .letter{max-width:760px;margin:0 auto;text-align:center}
-.letter h2 .script{color:var(--red);font-size:1.3em}
+.letter h2 .script{color:var(--gold3);font-size:1.3em}
 .letter p{font-size:17px;margin:18px 0 0}
-.sign{font-family:"Great Vibes",cursive;font-size:42px!important;color:var(--red);line-height:1;margin-top:24px!important}
+.sign{font-family:"Great Vibes",cursive;font-size:42px!important;color:var(--gold3);line-height:1;margin-top:24px!important}
 </style>
 <section id="welcome" class="band">
 <div class="letter">
@@ -98,11 +116,11 @@ img{display:block;max-width:100%}
 .prog .note{color:#cfc8b6;margin-top:14px;max-width:34ch}
 .prog .bigmark{width:140px;height:140px;margin-top:28px;opacity:.9}
 .steps{list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--gold),var(--red),var(--gold))}
+.steps::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--gold2),var(--gold3),var(--gold2))}
 .steps li{position:relative;padding:11px 0 11px 44px;font-size:17px;font-weight:500;border-bottom:1px solid rgba(201,162,74,.18)}
 .steps li:last-child{border-bottom:0}
 .steps li::before{content:"";position:absolute;left:4px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--black);border:3px solid var(--gold);box-shadow:0 0 0 4px var(--black)}
-.steps li.hl::before{background:var(--red);border-color:var(--gold)}
+.steps li.hl::before{background:var(--gold)}
 @media(max-width:720px){.prog .wrap{grid-template-columns:minmax(0,1fr)}.prog .bigmark{display:none}}
 </style>
 <section id="program" class="band prog">
@@ -131,16 +149,15 @@ img{display:block;max-width:100%}
 
 <style>
 .photos h2{text-align:center}
-.photos h2 .script{color:var(--red);font-size:1.25em}
+.photos h2 .script{color:var(--gold3);font-size:1.25em}
 .gal{columns:3 260px;column-gap:14px;margin-top:30px}
-.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 10px 24px rgba(0,0,0,.14);outline-offset:3px}
-.gal button:nth-child(3n+1){border-bottom:4px solid var(--red)}
-.gal button:nth-child(3n+2){border-bottom:4px solid var(--gold)}
-.gal button:nth-child(3n){border-bottom:4px solid var(--black)}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 10px 24px rgba(0,0,0,.14);outline-offset:3px;-webkit-touch-callout:none}
+.gal button:nth-child(odd){border-bottom:4px solid var(--gold)}
+.gal button:nth-child(even){border-bottom:4px solid var(--black)}
 .gal img{width:100%;height:auto;transition:transform .5s ease}
 .gal button:hover img{transform:scale(1.03)}
 @media(max-width:600px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:10px}}
-.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:56px 12px}
 .lb.on{display:flex}
 .lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px}
 .lb button{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:1px solid var(--gold);border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer}
@@ -156,22 +173,24 @@ img{display:block;max-width:100%}
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><img id="lbimg" alt="Graduation photo"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous photo">‹</button><button class="nx" id="lbn" aria-label="Next photo">›</button></div>
 
 <style>
-.msg{background:linear-gradient(160deg,var(--red) 0%,#7d0b15 100%);color:#fff}
+.msg{background:var(--white);color:var(--ink);border-top:1px solid #eee4cc}
 .msg .wrap{max-width:720px;text-align:center}
-.msg h2 .script{display:block;color:var(--gold2);font-size:1.3em}
-.msg .sub{color:#ffe3e5;margin:12px auto 0;max-width:48ch}
-.card{margin-top:28px;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,34px);text-align:left;box-shadow:0 24px 48px rgba(0,0,0,.3);border-top:6px solid var(--gold)}
-.card label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
-.card input,.card textarea{width:100%;font:16px Poppins,system-ui,sans-serif;padding:13px 14px;border:1.5px solid #d9d3c4;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:16px}
+.msg h2 .script{display:block;color:var(--gold3);font-size:1.3em}
+.msg .sub{color:#5d5a52;margin:12px auto 0;max-width:48ch}
+.card{margin-top:28px;background:var(--black);color:#fff;border-radius:20px;padding:clamp(20px,4vw,34px);text-align:left;box-shadow:0 24px 48px rgba(0,0,0,.25);border:1px solid var(--gold);border-top:6px solid var(--gold)}
+.card label{display:block;font-weight:600;font-size:15px;margin:0 0 6px;color:var(--gold2)}
+.card input,.card textarea{width:100%;font:16px Poppins,system-ui,sans-serif;padding:13px 14px;border:1.5px solid #3a3426;border-radius:12px;background:#151515;color:#fff;margin-bottom:16px}
+.card input::placeholder,.card textarea::placeholder{color:#8d8677}
 .card textarea{min-height:140px;resize:vertical}
 .card input:focus,.card textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.3)}
-.send{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--black);color:var(--gold2);font:600 17px Poppins,sans-serif;cursor:pointer}
-.send:hover,.send:focus-visible{background:var(--red);color:#fff;outline:none}
+.send{width:100%;min-height:52px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold3));color:var(--black);font:600 17px Poppins,sans-serif;cursor:pointer}
+.send:hover,.send:focus-visible{background:var(--gold2);outline:none}
 .send[disabled]{opacity:.6;cursor:wait}
-.status{margin:14px 0 0;font-size:15px;min-height:1.4em;text-align:center}
+.status{margin:14px 0 0;font-size:15px;min-height:1.4em;text-align:center;color:var(--gold2)}
 .done{text-align:center;padding:10px 0}
 .done .logo{width:70px;height:70px}
-.done p{margin:12px 0 0}
+.done h2{color:#fff}
+.done p{margin:12px 0 0;color:#e9e4d8}
 </style>
 <section id="message" class="band msg">
 <div class="wrap">
@@ -196,9 +215,9 @@ img{display:block;max-width:100%}
 .thanks h2{font-size:clamp(36px,6vw,52px);margin-top:10px}
 .thanks h2 .script{display:block;color:var(--gold);font-size:1.5em;line-height:1}
 .thanks p{font-size:17px;color:#e9e4d8;margin:16px auto 0}
-.bless{margin:30px auto 0;background:#fff;color:var(--ink);border-radius:20px;padding:26px clamp(18px,4vw,36px);border:2px solid var(--gold);box-shadow:0 0 0 6px var(--black),0 0 0 7px var(--red)}
+.bless{margin:30px auto 0;background:#fff;color:var(--ink);border-radius:20px;padding:26px clamp(18px,4vw,36px);border:2px solid var(--gold);box-shadow:0 0 0 6px var(--black),0 0 0 7px var(--gold3)}
 .bless blockquote{margin:0;font:italic 600 clamp(20px,3vw,25px)/1.4 "Cormorant Garamond",Georgia,serif}
-.bless cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;font-style:normal;color:var(--red)}
+.bless cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;font-style:normal;color:var(--gold3)}
 .bye{font-family:"Great Vibes",cursive;font-size:46px!important;color:var(--gold)!important;margin-top:28px!important;line-height:1}
 </style>
 <section id="thanks" class="band thanks">
@@ -216,20 +235,43 @@ img{display:block;max-width:100%}
 </section>
 
 <style>
-.foot{background:#000;color:#a9a293;text-align:center;font-size:14px;padding:28px 18px;border-top:3px solid var(--red)}
+.foot{background:#000;color:#a9a293;text-align:center;font-size:14px;padding:28px 18px;border-top:1px solid var(--gold3)}
 .foot .logo{width:44px;height:44px;margin-bottom:8px}
 .foot b{color:var(--gold2);font-weight:600;display:block}
 </style>
 <footer class="foot"><span class="logo" aria-hidden="true"></span><b>Roy · Class of 2026</b>5th December 2026 · Oak Place, Mazeras Hall, Garden Estate</footer>
+</div>
 
 <script>
 {
-const PH=["g03","g01","g02","hero","g19","g20","g04","g07","g08","g09","g10","g11","g12","g13","g14","g15","g16","g18","g06","g21","g22"];
+const KH='59b7d350f58ff6b601438d04afd70b11de35d33f8cf54426d0618e122640e9b4';
+function isField(t){return t&&t.closest&&t.closest('input,textarea');}
+document.addEventListener('contextmenu',function(e){if(!isField(e.target))e.preventDefault();});
+document.addEventListener('dragstart',function(e){e.preventDefault();});
+['copy','cut'].forEach(function(ev){document.addEventListener(ev,function(e){if(!isField(e.target))e.preventDefault();});});
+document.addEventListener('selectstart',function(e){if(!isField(e.target))e.preventDefault();});
+document.addEventListener('keydown',function(e){const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(k)){e.preventDefault();}if((e.ctrlKey||e.metaKey)&&['c','a'].includes(k)&&!isField(e.target)){e.preventDefault();}});
+
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
+async function start(){
+  let k=new URLSearchParams(location.search).get('k');
+  if(!k){try{k=sessionStorage.getItem('rrk');}catch(e){}}
+  if(!k)return;
+  let ok=false;try{ok=(await hash(k))===KH;}catch(e){}
+  if(!ok)return;
+  try{sessionStorage.setItem('rrk',k);}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+  document.getElementById('gate').remove();
+  document.getElementById('app').hidden=false;
+  document.getElementById('heroimg').src='g05.jpg';
+  build();
+}
+function build(){
+const PH=["g03","g01","g02","hero","g19","g20","g04","g21","g07","g08","g09","g10","g11","g12","g13","g14","g15","g16","g18","g06","g22"];
 const gal=document.getElementById('gal');
-let shown=[];
 PH.forEach(function(n){
   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photo');
-  const i=document.createElement('img');i.loading='lazy';i.decoding='async';i.alt='Graduation photo';i.src=n+'.jpg';
+  const i=document.createElement('img');i.loading='lazy';i.decoding='async';i.alt='Graduation photo';i.draggable=false;i.src=n+'.jpg';
   i.onerror=function(){b.remove();};
   b.appendChild(i);gal.appendChild(b);
   b.addEventListener('click',function(){open([...gal.querySelectorAll('img')].indexOf(i));});
@@ -259,12 +301,14 @@ f.addEventListener('submit',async function(e){
     const j=await r.json().catch(function(){return {};});
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
     const d=document.createElement('div');d.className='done';
-    const lg=document.createElement('span');lg.className='logo';lg.style.background='var(--red)';
+    const lg=document.createElement('span');lg.className='logo';
     const h=document.createElement('h2');h.textContent='Thank you, '+name+'!';
     const p=document.createElement('p');p.textContent='Your message has been sent to Roy. God bless you.';
     d.append(lg,h,p);f.replaceChildren(d);
   }catch(err){bt.disabled=false;st.textContent='Sorry, that did not go through. Please check your connection and try again.';}
 });
+}
+start();
 }
 </script>
 </body>
