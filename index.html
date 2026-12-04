@@ -5,59 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roy's Graduation Celebration</title>
 <meta property="og:title" content="Roy's Graduation Celebration">
-<meta property="og:description" content="Welcome note, program and thank-you message. 5th December 2026, Oak Place, Mazeras Hall.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap">
+<meta property="og:description" content="Welcome note, program, photos and a thank-you message. 5th December 2026, Oak Place, Mazeras Hall.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--blue:#0d2260;--deep:#08153d;--red:#c8102e;--red2:#e23a4f;--white:#fff;--black:#0b0b0d;--paper:light-dark(#ffffff,#0f1530);--ink:light-dark(#111318,#eef1fa);--muted:light-dark(#4a5068,#aab3cf);--line:light-dark(#dde2ee,#26305a)}
+:root{--red:#b3121f;--red2:#d81f2e;--black:#0b0b0b;--ink:#141414;--gold:#c9a24a;--gold2:#e8cf8a;--white:#fff;--soft:#faf7f0;--muted:#5d5a52}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(32px,5vw,46px)}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
 .wrap{max-width:1100px;margin:0 auto}
-.band{padding:clamp(40px,6vw,80px) max(5vw,18px)}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}
 img{display:block;max-width:100%}
+.logo{display:inline-block;background:var(--gold);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.rule{height:2px;width:120px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--red)}
-.nav .wrap{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px 12px}
-.nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
+.nav .wrap{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px 10px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .nav a:hover,.nav a:focus-visible{background:var(--red);outline:none}
+.nav .home{padding:6px 10px}.nav .home .logo{width:30px;height:30px}
+@media(max-width:600px){.nav a{font-size:13px;padding:10px 9px}}
 </style>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-<a href="#welcome">Welcome</a><a href="#program">Program</a><a href="#moments">Photos</a><a href="#thanks">Thank you</a>
+<a class="home" href="#top" aria-label="Top"><span class="logo"></span></a>
+<a href="#welcome">Welcome</a><a href="#program">Program</a><a href="#photos">Photos</a><a href="#message">Message Roy</a><a href="#thanks">Thank you</a>
 </div></nav>
 
 <style>
-.cover{position:relative;background:radial-gradient(120% 80% at 80% 0%,#1c3a92 0%,var(--blue) 45%,var(--deep) 100%);color:#fff;overflow:hidden}
-.cover::before{content:"2026";position:absolute;right:-2vw;bottom:-6vw;font:700 clamp(160px,30vw,380px)/1 "Cormorant Garamond",serif;color:rgba(255,255,255,.05);pointer-events:none}
-.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--red),var(--red2),var(--red))}
-.cover .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
-.frame{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 2px var(--red),0 30px 60px rgba(0,0,0,.45);aspect-ratio:3/4;background:var(--black)}
-.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.ribbon{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:600;font-size:13px;letter-spacing:.02em;padding:7px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.35)}
-.kick{font-size:15px;color:#ffd6dc;margin:0 0 6px}
+.cover{position:relative;background:radial-gradient(90% 70% at 75% 10%,#2a2010 0%,var(--black) 60%);color:#fff;overflow:hidden}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cover .mark{width:96px;height:96px;margin-bottom:14px}
+.kick{font-size:15px;color:var(--gold2);margin:0 0 6px;letter-spacing:.02em}
 .cover h1{font-size:clamp(40px,6vw,60px)}
-.cover h1 .script{display:block;font-size:clamp(78px,13vw,140px);line-height:.95;color:#fff;text-shadow:0 4px 0 var(--red)}
-.lead{font-size:17px;color:#dfe5f7;max-width:46ch;margin:18px 0 22px}
+.cover h1 .script{display:block;font-size:clamp(80px,13vw,140px);line-height:.95;color:var(--gold);text-shadow:0 3px 0 var(--red)}
+.lead{font-size:17px;color:#e9e4d8;max-width:46ch;margin:18px 0 22px}
 .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.facts li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 16px}
-.facts svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--red2)}
+.facts li{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(201,162,74,.45);border-radius:14px;padding:12px 16px;background:rgba(255,255,255,.03)}
+.facts svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--gold)}
 .facts b{display:block;font-weight:600}
-.facts span{color:#c9d2ee;font-size:14px}
+.facts span{color:#cfc8b6;font-size:14px}
+.frame{position:relative;border-radius:220px 220px 18px 18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 2px var(--red),0 30px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#000}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .rise{animation:rise .9s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-width:290px;margin:0 auto;width:100%;order:-1}.nav a{padding:10px 11px;font-size:13px}.cover .txt{text-align:center}.lead{margin-inline:auto}.facts{text-align:left}}
+@media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-width:300px;margin:0 auto;width:100%;order:-1}.cover .txt{text-align:center}.cover .mark{margin-inline:auto}.lead{margin-inline:auto}.facts{text-align:left}}
 </style>
-<header class="cover band">
+<header id="top" class="cover band">
 <div class="wrap">
 <div class="txt rise">
+<span class="logo mark" role="img" aria-label="Roy's monogram"></span>
 <p class="kick">You are warmly welcome to</p>
 <h1><span class="script">Roy's</span>Graduation Celebration</h1>
 <p class="lead">Thank you for being here. Grab a seat, settle in and get ready to celebrate God's faithfulness with us.</p>
@@ -66,20 +71,15 @@ img{display:block;max-width:100%}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Oak Place, Mazeras Hall</b><span>Kigwa Rd, Garden Estate</span></div></li>
 </ul>
 </div>
-<div class="frame rise" style="animation-delay:.15s">
-<img src="1796394586280_image.png" alt="Roy in his graduation gown with red hood, holding his diploma">
-<span class="ribbon">Graduate · Class of 2026</span>
-</div>
+<div class="frame rise" style="animation-delay:.15s"><img src="g05.jpg" alt="Roy in his graduation gown holding a bouquet of roses"></div>
 </div>
 </header>
 
 <style>
-.letter{max-width:760px;margin:0 auto;position:relative}
-.letter h2 .script{color:var(--red);font-size:1.3em;font-weight:400}
-.letter p{font-size:17px;margin:16px 0 0}
-.sign{margin-top:22px!important;font-family:"Great Vibes",cursive;font-size:40px!important;color:var(--blue);line-height:1}
-@media(prefers-color-scheme:dark){.sign{color:#9fb6ff}}
-.rule{height:4px;width:90px;background:linear-gradient(90deg,var(--red),var(--blue));border-radius:4px;margin:18px 0 0}
+.letter{max-width:760px;margin:0 auto;text-align:center}
+.letter h2 .script{color:var(--red);font-size:1.3em}
+.letter p{font-size:17px;margin:18px 0 0}
+.sign{font-family:"Great Vibes",cursive;font-size:42px!important;color:var(--red);line-height:1;margin-top:24px!important}
 </style>
 <section id="welcome" class="band">
 <div class="letter">
@@ -92,30 +92,30 @@ img{display:block;max-width:100%}
 </section>
 
 <style>
-.prog{background:var(--deep);color:#fff;position:relative;overflow:hidden}
-.prog::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px);pointer-events:none}
-.prog .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
-.prog h2 .script{display:block;color:var(--red2);font-size:1.25em;font-weight:400}
-.prog .note{color:#c9d2ee;margin-top:14px;max-width:34ch}
+.prog{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.prog .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.prog h2 .script{display:block;color:var(--gold);font-size:1.25em}
+.prog .note{color:#cfc8b6;margin-top:14px;max-width:34ch}
+.prog .bigmark{width:140px;height:140px;margin-top:28px;opacity:.9}
 .steps{list-style:none;margin:0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--red),#5671c9,#fff)}
-.steps li{position:relative;padding:10px 0 10px 44px;font-size:17px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.09)}
+.steps::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--gold),var(--red),var(--gold))}
+.steps li{position:relative;padding:11px 0 11px 44px;font-size:17px;font-weight:500;border-bottom:1px solid rgba(201,162,74,.18)}
 .steps li:last-child{border-bottom:0}
-.steps li::before{content:"";position:absolute;left:4px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--deep);border:3px solid var(--red2);box-shadow:0 0 0 4px var(--deep)}
-.steps li.hl::before{background:var(--red2)}
-.steps small{display:block;color:#aab6dc;font-weight:400;font-size:14px}
-@media(max-width:720px){.prog .wrap{grid-template-columns:minmax(0,1fr)}}
+.steps li::before{content:"";position:absolute;left:4px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--black);border:3px solid var(--gold);box-shadow:0 0 0 4px var(--black)}
+.steps li.hl::before{background:var(--red);border-color:var(--gold)}
+@media(max-width:720px){.prog .wrap{grid-template-columns:minmax(0,1fr)}.prog .bigmark{display:none}}
 </style>
 <section id="program" class="band prog">
 <div class="wrap">
 <div>
 <h2><span class="script">Order of</span>Program</h2>
 <p class="note">Saturday, 5th December 2026 · Oak Place, Mazeras Hall, Kigwa Rd, Garden Estate</p>
+<span class="logo bigmark" aria-hidden="true"></span>
 </div>
-<ol class="steps" id="steps">
-<li class="hl">Guest Arrival &amp; Settling In<small>Find a seat and make yourself at home</small></li>
+<ol class="steps">
+<li class="hl">Guest Arrival &amp; Settling In</li>
 <li>Opening Prayer</li>
-<li>Luncheon &amp; Fellowship<small>Enjoy the meal and good company</small></li>
+<li>Luncheon &amp; Fellowship</li>
 <li>Official Welcome Remarks</li>
 <li>Praise Songs &amp; Introduction of the Graduate</li>
 <li>Word of Encouragement (Sermon)</li>
@@ -123,52 +123,87 @@ img{display:block;max-width:100%}
 <li>Speeches &amp; Tributes</li>
 <li class="hl">Cake Cutting Celebration</li>
 <li>Vote of Thanks</li>
-<li>Gifting &amp; Photo Session<small>Come grab a photo with the graduate</small></li>
+<li>Gifting &amp; Photo Session</li>
 <li class="hl">Closing Prayer &amp; Departure</li>
 </ol>
 </div>
 </section>
 
 <style>
-.moments h2{text-align:center}
-.moments h2 .script{color:var(--red);font-weight:400;font-size:1.25em}
-.moments .sub{text-align:center;color:var(--muted);margin:8px auto 28px;max-width:52ch}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.gal figure{margin:0;border-radius:18px;overflow:hidden;background:var(--black);box-shadow:0 18px 36px rgba(8,21,61,.25);position:relative;aspect-ratio:3/4}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 14px;color:#fff;font-size:14px;font-weight:500;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.gal figure:nth-child(1){border-bottom:5px solid var(--red)}
-.gal figure:nth-child(2){border-bottom:5px solid var(--blue)}
-.gal figure:nth-child(3){border-bottom:5px solid var(--black)}
-@media(max-width:720px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}.gal figure{flex:0 0 78%;scroll-snap-align:center}}
+.photos h2{text-align:center}
+.photos h2 .script{color:var(--red);font-size:1.25em}
+.gal{columns:3 260px;column-gap:14px;margin-top:30px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:#eee;border-radius:14px;overflow:hidden;cursor:zoom-in;break-inside:avoid;box-shadow:0 10px 24px rgba(0,0,0,.14);outline-offset:3px}
+.gal button:nth-child(3n+1){border-bottom:4px solid var(--red)}
+.gal button:nth-child(3n+2){border-bottom:4px solid var(--gold)}
+.gal button:nth-child(3n){border-bottom:4px solid var(--black)}
+.gal img{width:100%;height:auto;transition:transform .5s ease}
+.gal button:hover img{transform:scale(1.03)}
+@media(max-width:600px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:10px}}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb.on{display:flex}
+.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:1px solid var(--gold);border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer}
+.lb .x{top:10px;right:10px}.lb .pv{left:10px;top:50%;margin-top:-24px}.lb .nx{right:10px;top:50%;margin-top:-24px}
 </style>
-<section id="moments" class="band moments">
+<section id="photos" class="band photos" style="background:var(--soft)">
 <div class="wrap">
 <h2><span class="script">Proud</span> moments</h2>
-<p class="sub">A few snapshots from graduation day.</p>
-<div class="gal">
-<figure><img src="1796394586280_image.png" alt="Roy in his gown holding his diploma" style="object-position:50% 50%" loading="lazy"><figcaption>Diploma in hand</figcaption></figure>
-<figure><img src="1796394599288_image.png" alt="Roy in a grey suit with his Class of 2026 stole" style="object-position:50% 20%" loading="lazy"><figcaption>Class of 2026</figcaption></figure>
-<figure><img src="1796394619177_image.png" alt="Roy seated in a blue suit beside his hanging graduation gown" style="object-position:30% 40%" loading="lazy"><figcaption>Cool, calm, graduated</figcaption></figure>
+<div class="rule"></div>
+<div class="gal" id="gal"></div>
 </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><img id="lbimg" alt="Graduation photo"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous photo">‹</button><button class="nx" id="lbn" aria-label="Next photo">›</button></div>
+
+<style>
+.msg{background:linear-gradient(160deg,var(--red) 0%,#7d0b15 100%);color:#fff}
+.msg .wrap{max-width:720px;text-align:center}
+.msg h2 .script{display:block;color:var(--gold2);font-size:1.3em}
+.msg .sub{color:#ffe3e5;margin:12px auto 0;max-width:48ch}
+.card{margin-top:28px;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,34px);text-align:left;box-shadow:0 24px 48px rgba(0,0,0,.3);border-top:6px solid var(--gold)}
+.card label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.card input,.card textarea{width:100%;font:16px Poppins,system-ui,sans-serif;padding:13px 14px;border:1.5px solid #d9d3c4;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:16px}
+.card textarea{min-height:140px;resize:vertical}
+.card input:focus,.card textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.3)}
+.send{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--black);color:var(--gold2);font:600 17px Poppins,sans-serif;cursor:pointer}
+.send:hover,.send:focus-visible{background:var(--red);color:#fff;outline:none}
+.send[disabled]{opacity:.6;cursor:wait}
+.status{margin:14px 0 0;font-size:15px;min-height:1.4em;text-align:center}
+.done{text-align:center;padding:10px 0}
+.done .logo{width:70px;height:70px}
+.done p{margin:12px 0 0}
+</style>
+<section id="message" class="band msg">
+<div class="wrap">
+<h2><span class="script">Leave a message</span>for Roy</h2>
+<p class="sub">Write a note, a prayer or a word of encouragement. Roy will read every single one.</p>
+<form class="card" id="form" novalidate>
+<label for="nm">Your name</label>
+<input id="nm" name="name" autocomplete="name" maxlength="80" required placeholder="e.g. Auntie Wanjiku">
+<label for="tx">Your message to Roy</label>
+<textarea id="tx" name="message" maxlength="2000" required placeholder="Congratulations Roy…"></textarea>
+<input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<button class="send" id="send" type="submit">Send my message</button>
+<p class="status" id="status" role="status"></p>
+</form>
 </div>
 </section>
 
 <style>
-.thanks{background:linear-gradient(160deg,var(--red) 0%,#9d0b24 55%,var(--black) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.thanks{background:var(--black);color:#fff;text-align:center;border-top:6px solid var(--gold)}
 .thanks .wrap{max-width:780px}
-.thanks h2{font-size:clamp(36px,6vw,52px)}
-.thanks h2 .script{display:block;font-weight:400;font-size:1.5em;line-height:1}
-.thanks p{font-size:17px;color:#ffe9ec;margin:16px auto 0}
-.bless{margin:30px auto 0;background:rgba(255,255,255,.96);color:var(--deep);border-radius:20px;padding:26px clamp(18px,4vw,36px);box-shadow:0 20px 40px rgba(0,0,0,.3);border-top:6px solid var(--blue)}
+.thanks .mark{width:80px;height:80px}
+.thanks h2{font-size:clamp(36px,6vw,52px);margin-top:10px}
+.thanks h2 .script{display:block;color:var(--gold);font-size:1.5em;line-height:1}
+.thanks p{font-size:17px;color:#e9e4d8;margin:16px auto 0}
+.bless{margin:30px auto 0;background:#fff;color:var(--ink);border-radius:20px;padding:26px clamp(18px,4vw,36px);border:2px solid var(--gold);box-shadow:0 0 0 6px var(--black),0 0 0 7px var(--red)}
 .bless blockquote{margin:0;font:italic 600 clamp(20px,3vw,25px)/1.4 "Cormorant Garamond",Georgia,serif}
-.bless cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;font-style:normal;color:#4a5068}
-.heart{width:40px;height:40px;margin:0 auto 8px;color:#fff}
+.bless cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;font-style:normal;color:var(--red)}
+.bye{font-family:"Great Vibes",cursive;font-size:46px!important;color:var(--gold)!important;margin-top:28px!important;line-height:1}
 </style>
 <section id="thanks" class="band thanks">
 <div class="wrap">
-<svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
+<span class="logo mark" aria-hidden="true"></span>
 <h2><span class="script">Thank you</span>from the bottom of my heart</h2>
 <p>I am deeply grateful to each and every one of you for taking time out of your busy lives to be here today. Your presence, your prayers, your gifts and your kind words mean more to me than I can ever put into words. I did not walk this road alone. You carried me, cheered me on and stood with me, and this celebration is as much yours as it is mine.</p>
 <p>To my family, my friends, my mentors, my church family and everyone who travelled to be here: thank you, thank you, thank you. May you go home blessed, and may God repay every act of kindness you have shown me a hundredfold.</p>
@@ -176,14 +211,61 @@ img{display:block;max-width:100%}
 <blockquote>“The LORD bless thee, and keep thee: the LORD make his face shine upon thee, and be gracious unto thee: the LORD lift up his countenance upon thee, and give thee peace.”</blockquote>
 <cite>Numbers 6:24–26 (KJV)</cite>
 </div>
-<p style="font-family:'Great Vibes',cursive;font-size:44px;color:#fff;margin-top:26px;line-height:1">God bless you all, Roy</p>
+<p class="bye">God bless you all, Roy</p>
 </div>
 </section>
 
 <style>
-.foot{background:var(--black);color:#9aa3bd;text-align:center;font-size:14px;padding:26px 18px;border-top:4px solid var(--blue)}
-.foot b{color:#fff;font-weight:600}
+.foot{background:#000;color:#a9a293;text-align:center;font-size:14px;padding:28px 18px;border-top:3px solid var(--red)}
+.foot .logo{width:44px;height:44px;margin-bottom:8px}
+.foot b{color:var(--gold2);font-weight:600;display:block}
 </style>
-<footer class="foot"><b>Roy · Class of 2026</b><br>5th December 2026 · Oak Place, Mazeras Hall, Garden Estate</footer>
+<footer class="foot"><span class="logo" aria-hidden="true"></span><b>Roy · Class of 2026</b>5th December 2026 · Oak Place, Mazeras Hall, Garden Estate</footer>
+
+<script>
+{
+const PH=["g03","g01","g02","hero","g19","g20","g04","g07","g08","g09","g10","g11","g12","g13","g14","g15","g16","g18","g06","g21","g22"];
+const gal=document.getElementById('gal');
+let shown=[];
+PH.forEach(function(n){
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open photo');
+  const i=document.createElement('img');i.loading='lazy';i.decoding='async';i.alt='Graduation photo';i.src=n+'.jpg';
+  i.onerror=function(){b.remove();};
+  b.appendChild(i);gal.appendChild(b);
+  b.addEventListener('click',function(){open([...gal.querySelectorAll('img')].indexOf(i));});
+});
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
+function imgs(){return [...gal.querySelectorAll('img')];}
+function open(k){const a=imgs();if(!a.length)return;cur=(k+a.length)%a.length;li.src=a[cur].src;lb.classList.add('on');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('on');document.body.style.overflow='';}
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=function(e){e.stopPropagation();open(cur-1);};
+document.getElementById('lbn').onclick=function(e){e.stopPropagation();open(cur+1);};
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
+let sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)open(cur+(d<0?1:-1));sx=null;});
+
+const f=document.getElementById('form'),st=document.getElementById('status'),bt=document.getElementById('send');
+f.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const name=document.getElementById('nm').value.trim(),msg=document.getElementById('tx').value.trim();
+  if(!name){st.textContent='Please type your name.';document.getElementById('nm').focus();return;}
+  if(!msg){st.textContent='Please write a message for Roy.';document.getElementById('tx').focus();return;}
+  if(document.getElementById('hp').value)return;
+  bt.disabled=true;st.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/roypmukuru@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:name,message:msg,_subject:'Graduation message for Roy from '+name,_template:'table'})});
+    const j=await r.json().catch(function(){return {};});
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
+    const d=document.createElement('div');d.className='done';
+    const lg=document.createElement('span');lg.className='logo';lg.style.background='var(--red)';
+    const h=document.createElement('h2');h.textContent='Thank you, '+name+'!';
+    const p=document.createElement('p');p.textContent='Your message has been sent to Roy. God bless you.';
+    d.append(lg,h,p);f.replaceChildren(d);
+  }catch(err){bt.disabled=false;st.textContent='Sorry, that did not go through. Please check your connection and try again.';}
+});
+}
+</script>
 </body>
 </html>
