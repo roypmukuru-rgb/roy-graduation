@@ -10,10 +10,10 @@
 <style>
 :root{--black:#0b0b0b;--ink:#141414;--gold:#c9a24a;--gold2:#e8cf8a;--gold3:#9c7a2e;--white:#fff;--soft:#faf7f0}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-padding-top:64px}
 body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none;user-drag:none}
+img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none}
 h1,h2{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(32px,5vw,46px)}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
@@ -22,8 +22,15 @@ h2{font-size:clamp(32px,5vw,46px)}
 .logo{display:inline-block;background:var(--gold);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .rule{height:2px;width:120px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 [hidden]{display:none!important}
+.tab{display:none}.tab.on{display:block}
+.in{animation:tabin .65s cubic-bezier(.2,.75,.25,1) both}
+@keyframes tabin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.steps li.in{animation-name:slidein}
+@keyframes slidein{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.gal button.in{animation-name:pop}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 @media print{body{display:none!important}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -40,23 +47,31 @@ h2{font-size:clamp(32px,5vw,46px)}
 <span class="logo" aria-hidden="true"></span>
 <h1><span class="script">Roy's</span>Graduation Celebration</h1>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
-<p id="gatemsg">This page is for invited guests. Please scan the QR code at the venue to open it.</p>
+<p>This page is for invited guests. Please scan the QR code at the venue to open it.</p>
 </div>
 
 <div id="app" hidden>
 <style>
-.nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
-.nav .wrap{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px 10px;align-items:center}
-.nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover,.nav a:focus-visible{background:var(--gold);color:var(--black);outline:none}
+.nav{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,74,.5)}
+.nav .wrap{position:relative;display:flex;gap:2px;justify-content:center;flex-wrap:wrap;padding:6px 8px;align-items:center}
+.nav a{position:relative;z-index:1;color:#e9e4d8;text-decoration:none;font-size:14px;font-weight:500;padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;transition:color .3s}
+.nav a[aria-current="page"]{color:var(--black)}
+.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .nav .home{padding:6px 10px}.nav .home .logo{width:30px;height:30px}
+.ind{position:absolute;z-index:0;height:40px;border-radius:999px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));box-shadow:0 4px 14px rgba(201,162,74,.35);transition:left .45s cubic-bezier(.3,.8,.25,1),width .45s cubic-bezier(.3,.8,.25,1),top .45s;pointer-events:none}
+.sweep{position:fixed;left:0;top:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--gold3),var(--gold2));pointer-events:none}
+.sweep.go{animation:sweep .7s ease-out both}
+@keyframes sweep{0%{width:0;opacity:1}70%{width:100%;opacity:1}100%{width:100%;opacity:0}}
 @media(max-width:600px){.nav a{font-size:13px;padding:10px 9px}}
 </style>
-<nav class="nav" aria-label="Sections"><div class="wrap">
-<a class="home" href="#top" aria-label="Top"><span class="logo"></span></a>
-<a href="#welcome">Welcome</a><a href="#program">Program</a><a href="#photos">Photos</a><a href="#message">Message Roy</a><a href="#thanks">Thank you</a>
+<div class="sweep" id="sweep"></div>
+<nav class="nav" aria-label="Sections"><div class="wrap" id="navw">
+<span class="ind" id="ind"></span>
+<a class="home" href="#welcome" data-t="welcome" aria-label="Welcome"><span class="logo"></span></a>
+<a href="#welcome" data-t="welcome">Welcome</a><a href="#program" data-t="program">Program</a><a href="#photos" data-t="photos">Photos</a><a href="#message" data-t="message">Message Roy</a><a href="#thanks" data-t="thanks">Thank you</a>
 </div></nav>
 
+<div class="tab" id="welcome">
 <style>
 .cover{position:relative;background:radial-gradient(90% 70% at 75% 10%,#2a2010 0%,var(--black) 60%);color:#fff;overflow:hidden}
 .cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3))}
@@ -73,13 +88,25 @@ h2{font-size:clamp(32px,5vw,46px)}
 .facts span{color:#cfc8b6;font-size:14px}
 .frame{position:relative;border-radius:220px 220px 18px 18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 0 0 2px var(--black),0 0 0 3px var(--gold3),0 30px 60px rgba(0,0,0,.6);aspect-ratio:3/4;background:#000}
 .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.rise{animation:rise .9s ease-out both}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @media(max-width:720px){.cover .wrap{grid-template-columns:minmax(0,1fr)}.frame{max-width:300px;margin:0 auto;width:100%;order:-1}.cover .txt{text-align:center}.cover .mark{margin-inline:auto}.lead{margin-inline:auto}.facts{text-align:left}}
+.letter{max-width:760px;margin:0 auto;text-align:center}
+.letter h2 .script{color:var(--gold3);font-size:1.3em}
+.letter p{font-size:17px;margin:18px 0 0}
+.sign{font-family:"Great Vibes",cursive;font-size:42px!important;color:var(--gold3);line-height:1;margin-top:24px!important}
+.degree{background:var(--soft);border-top:1px solid #eee4cc}
+.dcard{max-width:820px;margin:0 auto;background:var(--black);color:#fff;border-radius:22px;padding:clamp(24px,4vw,40px);border:1px solid var(--gold);box-shadow:0 0 0 6px var(--soft),0 0 0 7px rgba(201,162,74,.6),0 24px 48px rgba(0,0,0,.2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,30px);align-items:center}
+.dcard .cap{width:84px;height:84px;color:var(--gold)}
+.dcard h2{font-size:clamp(28px,4vw,38px);color:var(--gold2)}
+.dcard p{margin:12px 0 0;font-size:17px;color:#e9e4d8}
+.dcard b{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:50px;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold3));color:var(--black);font-weight:600;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--gold2);outline:none}
+.btn svg{width:20px;height:20px;flex:none}
+@media(max-width:600px){.dcard{grid-template-columns:minmax(0,1fr);text-align:center}.dcard .cap{margin:0 auto}}
 </style>
-<header id="top" class="cover band">
+<header class="cover band">
 <div class="wrap">
-<div class="txt rise">
+<div class="txt">
 <span class="logo mark" role="img" aria-label="Roy's monogram"></span>
 <p class="kick">You are warmly welcome to</p>
 <h1><span class="script">Roy's</span>Graduation Celebration</h1>
@@ -89,18 +116,11 @@ h2{font-size:clamp(32px,5vw,46px)}
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Oak Place, Mazeras Hall</b><span>Kigwa Rd, Garden Estate</span></div></li>
 </ul>
 </div>
-<div class="frame rise" style="animation-delay:.15s"><img id="heroimg" alt="Roy in his graduation gown holding his diploma"></div>
+<div class="frame"><img id="heroimg" alt="Roy in his graduation gown holding his diploma"></div>
 </div>
 </header>
-
-<style>
-.letter{max-width:760px;margin:0 auto;text-align:center}
-.letter h2 .script{color:var(--gold3);font-size:1.3em}
-.letter p{font-size:17px;margin:18px 0 0}
-.sign{font-family:"Great Vibes",cursive;font-size:42px!important;color:var(--gold3);line-height:1;margin-top:24px!important}
-</style>
-<section id="welcome" class="band">
-<div class="letter">
+<section class="band">
+<div class="wrap letter">
 <h2><span class="script">Karibu</span> — welcome!</h2>
 <div class="rule"></div>
 <p>My dear family and friends, a warm and heartfelt welcome to you all. Today is not just my day. It belongs to every one of you who prayed for me, encouraged me, checked on me and believed in me through every late night, every exam and every season of this journey.</p>
@@ -108,9 +128,24 @@ h2{font-size:clamp(32px,5vw,46px)}
 <p class="sign">With love, Roy</p>
 </div>
 </section>
+<section class="band degree">
+<div class="wrap">
+<div class="dcard">
+<svg class="cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg>
+<div>
+<h2>Proudly graduated</h2>
+<p>I graduated from <b>The Technical University of Kenya</b> with a <b>Bachelor of Technology in Building Construction</b>.</p>
+<p>You can view the official booklet of the 16th Congregation for the Conferment of Degrees and Award of Diplomas and Certificates, held on 24th November 2026, by clicking the link below.</p>
+<a class="btn" href="e_Booklet_Nov_2026_Graduation.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg>Open the 16th Congregation booklet</a>
+</div>
+</div>
+</div>
+</section>
+</div>
 
+<div class="tab" id="program">
 <style>
-.prog{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.prog{background:var(--black);color:#fff;position:relative;overflow:hidden;min-height:70vh}
 .prog .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
 .prog h2 .script{display:block;color:var(--gold);font-size:1.25em}
 .prog .note{color:#cfc8b6;margin-top:14px;max-width:34ch}
@@ -123,7 +158,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .steps li.hl::before{background:var(--gold)}
 @media(max-width:720px){.prog .wrap{grid-template-columns:minmax(0,1fr)}.prog .bigmark{display:none}}
 </style>
-<section id="program" class="band prog">
+<section class="band prog">
 <div class="wrap">
 <div>
 <h2><span class="script">Order of</span>Program</h2>
@@ -146,8 +181,11 @@ h2{font-size:clamp(32px,5vw,46px)}
 </ol>
 </div>
 </section>
+</div>
 
+<div class="tab" id="photos">
 <style>
+.photos{background:var(--soft);min-height:70vh}
 .photos h2{text-align:center}
 .photos h2 .script{color:var(--gold3);font-size:1.25em}
 .gal{columns:3 260px;column-gap:14px;margin-top:30px}
@@ -159,21 +197,23 @@ h2{font-size:clamp(32px,5vw,46px)}
 @media(max-width:600px){.gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px;border-radius:10px}}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;padding:56px 12px}
 .lb.on{display:flex}
-.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px}
+.lb img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px;animation:pop .35s ease-out both}
 .lb button{position:absolute;background:rgba(0,0,0,.5);color:#fff;border:1px solid var(--gold);border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer}
 .lb .x{top:10px;right:10px}.lb .pv{left:10px;top:50%;margin-top:-24px}.lb .nx{right:10px;top:50%;margin-top:-24px}
 </style>
-<section id="photos" class="band photos" style="background:var(--soft)">
+<section class="band photos">
 <div class="wrap">
 <h2><span class="script">Proud</span> moments</h2>
 <div class="rule"></div>
 <div class="gal" id="gal"></div>
 </div>
 </section>
+</div>
 <div class="lb" id="lb" role="dialog" aria-label="Photo viewer"><img id="lbimg" alt="Graduation photo"><button class="x" id="lbx" aria-label="Close">×</button><button class="pv" id="lbp" aria-label="Previous photo">‹</button><button class="nx" id="lbn" aria-label="Next photo">›</button></div>
 
+<div class="tab" id="message">
 <style>
-.msg{background:var(--white);color:var(--ink);border-top:1px solid #eee4cc}
+.msg{background:var(--white);color:var(--ink);min-height:70vh}
 .msg .wrap{max-width:720px;text-align:center}
 .msg h2 .script{display:block;color:var(--gold3);font-size:1.3em}
 .msg .sub{color:#5d5a52;margin:12px auto 0;max-width:48ch}
@@ -192,7 +232,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .done h2{color:#fff}
 .done p{margin:12px 0 0;color:#e9e4d8}
 </style>
-<section id="message" class="band msg">
+<section class="band msg">
 <div class="wrap">
 <h2><span class="script">Leave a message</span>for Roy</h2>
 <p class="sub">Write a note, a prayer or a word of encouragement. Roy will read every single one.</p>
@@ -207,9 +247,11 @@ h2{font-size:clamp(32px,5vw,46px)}
 </form>
 </div>
 </section>
+</div>
 
+<div class="tab" id="thanks">
 <style>
-.thanks{background:var(--black);color:#fff;text-align:center;border-top:6px solid var(--gold)}
+.thanks{background:var(--black);color:#fff;text-align:center;min-height:70vh}
 .thanks .wrap{max-width:780px}
 .thanks .mark{width:80px;height:80px}
 .thanks h2{font-size:clamp(36px,6vw,52px);margin-top:10px}
@@ -220,7 +262,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 .bless cite{display:block;margin-top:10px;font:500 14px Poppins,sans-serif;font-style:normal;color:var(--gold3)}
 .bye{font-family:"Great Vibes",cursive;font-size:46px!important;color:var(--gold)!important;margin-top:28px!important;line-height:1}
 </style>
-<section id="thanks" class="band thanks">
+<section class="band thanks">
 <div class="wrap">
 <span class="logo mark" aria-hidden="true"></span>
 <h2><span class="script">Thank you</span>from the bottom of my heart</h2>
@@ -233,6 +275,7 @@ h2{font-size:clamp(32px,5vw,46px)}
 <p class="bye">God bless you all, Roy</p>
 </div>
 </section>
+</div>
 
 <style>
 .foot{background:#000;color:#a9a293;text-align:center;font-size:14px;padding:28px 18px;border-top:1px solid var(--gold3)}
@@ -245,12 +288,37 @@ h2{font-size:clamp(32px,5vw,46px)}
 <script>
 {
 const KH='59b7d350f58ff6b601438d04afd70b11de35d33f8cf54426d0618e122640e9b4';
+const TABS=['welcome','program','photos','message','thanks'];
 function isField(t){return t&&t.closest&&t.closest('input,textarea');}
 document.addEventListener('contextmenu',function(e){if(!isField(e.target))e.preventDefault();});
 document.addEventListener('dragstart',function(e){e.preventDefault();});
 ['copy','cut'].forEach(function(ev){document.addEventListener(ev,function(e){if(!isField(e.target))e.preventDefault();});});
 document.addEventListener('selectstart',function(e){if(!isField(e.target))e.preventDefault();});
 document.addEventListener('keydown',function(e){const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(k)){e.preventDefault();}if((e.ctrlKey||e.metaKey)&&['c','a'].includes(k)&&!isField(e.target)){e.preventDefault();}});
+
+function moveInd(){
+  const a=document.querySelector('.nav a[aria-current="page"]:not(.home)'),ind=document.getElementById('ind');
+  if(!a||!ind)return;ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';ind.style.top=(a.offsetTop+(a.offsetHeight-40)/2)+'px';
+}
+let current=null;
+function show(id,anim){
+  if(TABS.indexOf(id)<0)id='welcome';
+  const tab=document.getElementById(id);
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t===tab);});
+  document.querySelectorAll('.nav a').forEach(function(a){if(a.dataset.t===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  moveInd();
+  window.scrollTo(0,0);
+  if(anim!==false){
+    const sw=document.getElementById('sweep');sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');
+    const kids=tab.querySelectorAll('.wrap > *, .facts li, .steps li, .gal button');
+    kids.forEach(function(k,i){k.classList.remove('in');k.style.animationDelay=(Math.min(i,16)*55)+'ms';});
+    void tab.offsetWidth;
+    kids.forEach(function(k){k.classList.add('in');});
+  }
+  current=id;
+}
+window.addEventListener('resize',moveInd);
+document.fonts&&document.fonts.ready.then(moveInd);
 
 async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(function(x){return x.toString(16).padStart(2,'0');}).join('');}
 async function start(){
@@ -265,6 +333,9 @@ async function start(){
   document.getElementById('app').hidden=false;
   document.getElementById('heroimg').src='g05.jpg';
   build();
+  document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();const t=a.dataset.t;if(t===current){window.scrollTo({top:0,behavior:'smooth'});return;}try{history.pushState(null,'','#'+t);}catch(err){}show(t);});});
+  window.addEventListener('popstate',function(){show(location.hash.slice(1));});
+  show(location.hash.slice(1)||'welcome');
 }
 function build(){
 const PH=["g03","g01","g02","hero","g19","g20","g04","g21","g07","g08","g09","g10","g11","g12","g13","g14","g15","g16","g18","g06","g22"];
@@ -278,7 +349,7 @@ PH.forEach(function(n){
 });
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg');let cur=0;
 function imgs(){return [...gal.querySelectorAll('img')];}
-function open(k){const a=imgs();if(!a.length)return;cur=(k+a.length)%a.length;li.src=a[cur].src;lb.classList.add('on');document.body.style.overflow='hidden';}
+function open(k){const a=imgs();if(!a.length)return;cur=(k+a.length)%a.length;li.style.animation='none';void li.offsetWidth;li.style.animation='';li.src=a[cur].src;lb.classList.add('on');document.body.style.overflow='hidden';}
 function close(){lb.classList.remove('on');document.body.style.overflow='';}
 document.getElementById('lbx').onclick=close;
 document.getElementById('lbp').onclick=function(e){e.stopPropagation();open(cur-1);};
