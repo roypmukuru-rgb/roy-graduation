@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You Card from Roy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&family=Sacramento&display=swap">
+<style>
+/* Roy's graduation thank-you card: a blueprint hall that builds itself, then a personal letter */
+:root{color-scheme:dark;--bg:#b4553d;--bg2:#9e4632;--line:#fde4e4;--ink:#fff7f2;--soft:#fbd0cb;--gold:#f5b6c1;--gold2:#ffdbe1;--dk:#6b2416;--pink:#f3b4bf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:linear-gradient(rgba(255,240,236,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,236,.08) 1px,transparent 1px),linear-gradient(rgba(255,240,236,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,236,.035) 1px,transparent 1px);
+background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+h1,h2,.dear,.stone b,.sign b{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important}
+.hand{font-family:"Architects Daughter","Comic Sans MS",cursive}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px max(5vw,16px);transition:opacity .6s}
+.env{width:min(520px,100%);border:1.5px solid var(--line);padding:clamp(24px,5vw,44px);position:relative;background:var(--pink);color:var(--bg);box-shadow:0 18px 40px rgba(60,15,5,.35)}
+.env::before,.env::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #fff}
+.env::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.env::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.env .tag{color:var(--bg);font-size:15px;margin:0 0 10px}
+.env h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 14px;font-weight:600;text-wrap:balance}
+.env h1 em{color:#fff;font:400 1.35em/0.8 Sacramento,cursive;padding:0 .08em}
+.env p{margin:0 0 22px;color:var(--dk)}
+.env label{display:block;font-size:16px;margin-bottom:8px;color:var(--bg)}
+.env input{width:100%;font-size:22px;padding:12px 14px;min-height:52px;background:transparent;color:var(--dk);border:0;border-bottom:2px solid var(--bg);font-family:"Architects Daughter",cursive;outline:none}
+.env input:focus{border-bottom-color:#fff}.env input::placeholder{color:#b9727a}
+.btn{margin-top:22px;min-height:50px;padding:10px 26px;border:0;background:var(--bg);color:#fff;font-weight:600;font-size:19px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--dk)}.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.err{color:var(--dk);font-size:15px;min-height:1.4em;margin:8px 0 0}
+.stamp{position:absolute;right:16px;top:14px;font-size:13px;color:var(--bg);transform:rotate(4deg);border:1px solid var(--bg);padding:2px 8px}
+</style>
+<section class="gate" id="gate">
+  <form class="env" id="form" autocomplete="off">
+    <span class="stamp hand">Drawing No. 1</span>
+    <p class="tag hand">A note from Roy, with gratitude</p>
+    <h1>Something was <em>built</em> just for you</h1>
+    <p>Type your name and I'll open the card I drew with you in mind.</p>
+    <label for="nm" class="hand">Your name</label>
+    <input id="nm" maxlength="40" placeholder="e.g. Aunt Wanjiru" required>
+    <p class="err" id="err" aria-live="polite"></p>
+    <button class="btn" type="submit">Open my card</button>
+  </form>
+</section>
+
+<style>
+.card{display:none;max-width:880px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+.card.on{display:block}
+.fig{width:100%;max-width:620px;margin:0 auto;aspect-ratio:4/3}
+.fig svg{width:100%;height:100%;display:block;overflow:visible}
+.ln{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.draw .ln{animation:d 2.4s ease forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.win{fill:var(--gold);opacity:0;transition:opacity .5s}
+.lit .win{opacity:.92}
+.glow{opacity:0;transition:opacity 1.4s}.lit .glow{opacity:1}
+.note{fill:var(--soft);font:13px "Architects Daughter",cursive;opacity:0;transition:opacity .8s}.lit .note{opacity:1}
+.tassel{transform-origin:228px 24px;animation:sw 3s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+.tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 22px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.tab{min-height:46px;padding:8px 22px;background:transparent;color:var(--line);border:1.5px solid var(--line);cursor:pointer;font-size:16px;border-radius:2px}
+.tab[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:var(--dk);font-weight:600}
+.tab:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.panel[hidden]{display:none}
+#p2 .grad{margin-top:8px}
+</style>
+<main class="card" id="card" aria-live="polite">
+  <nav class="tabs" role="tablist" aria-label="Card sections">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">Thank you</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" type="button">Graduated</button>
+  </nav>
+  <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+  <div class="fig">
+    <svg id="hall" viewBox="0 0 400 300" role="img" aria-label="A blueprint of a graduation hall that lights up window by window">
+      <defs><radialGradient id="g" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ffc9d2" stop-opacity=".35"/><stop offset="1" stop-color="#ffc9d2" stop-opacity="0"/></radialGradient></defs>
+      <ellipse class="glow" cx="200" cy="170" rx="210" ry="140" fill="url(#g)"/>
+      <path class="ln" pathLength="1" d="M15 272H385"/>
+      <path class="ln" pathLength="1" d="M58 252H342V272H58Z"/>
+      <path class="ln" pathLength="1" d="M128 252V272M200 252V272M272 252V272"/>
+      <path class="ln" pathLength="1" d="M74 234H326V252H74Z"/>
+      <path class="ln" pathLength="1" d="M72 104L200 50L328 104Z"/>
+      <circle class="ln" pathLength="1" cx="200" cy="84" r="11"/>
+      <path class="ln" pathLength="1" d="M78 104H322V120H78Z"/>
+      <g id="cols"></g>
+      <g id="wins"></g>
+      <path class="ln" pathLength="1" d="M186 234V196Q200 180 214 196V234"/>
+      <path class="ln" pathLength="1" d="M164 24L200 10L236 24L200 38Z"/>
+      <path class="ln" pathLength="1" d="M182 31V42Q200 50 218 42V31"/>
+      <g class="tassel"><path class="ln" pathLength="1" d="M200 24L228 24V44"/><circle class="win" cx="228" cy="47" r="3"/></g>
+      <path class="ln" pathLength="1" d="M58 288H342M58 283V293M342 283V293"/>
+      <text class="note" x="200" y="300" text-anchor="middle">built on love · 5 Dec 2026</text>
+      <text class="note" x="374" y="150" text-anchor="end" transform="rotate(90 374 150)">scale 1 : forever</text>
+    </svg>
+  </div>
+
+<style>
+.letter{max-width:640px;margin:8px auto 0;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
+.letter.on{opacity:1;transform:none}
+.dear{font-size:clamp(38px,7vw,54px);line-height:1.05;color:#fff;margin:0 0 18px;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
+.letter p{margin:0 0 16px}
+.bless{border-left:3px solid var(--pink);padding:4px 0 4px 18px;font-style:italic;color:var(--gold2);font-size:18px}
+.sign{margin-top:26px}.sign b{display:block;font-size:34px;color:#fff;line-height:1.2}
+.sign small{color:var(--soft);font-size:14px}
+.found{max-width:760px;margin:44px auto 0;opacity:0;transition:opacity 1s .4s}.found.on{opacity:1}
+.found h3{font:400 18px "Architects Daughter",cursive;color:var(--soft);text-align:center;margin:0 0 14px}
+.stones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stone{border:1.5px solid var(--line);padding:14px 12px;background:rgba(255,230,232,.08)}
+.stone b{display:block;color:#fff;font-size:22px;line-height:1.2;margin-bottom:4px}
+.stone span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.ghost{min-height:46px;padding:8px 20px;background:transparent;color:var(--line);border:1.5px solid var(--line);cursor:pointer;font-size:17px;border-radius:2px}
+.ghost:hover{border-color:#fff;color:#fff}
+@media(max-width:600px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:18px}}
+.grad{max-width:680px;margin:56px auto 0;border:1.5px solid var(--line);padding:clamp(22px,4vw,40px);position:relative;opacity:0;transition:opacity 1s .2s;background:rgba(120,40,25,.25)}
+.grad.on{opacity:1}
+.grad::before,.grad::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--pink)}
+.grad::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.grad::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
+.grad .tag{font:400 16px "Architects Daughter",cursive;color:var(--soft);margin:0 0 6px}
+.grad h2{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 14px;color:#fff;text-wrap:balance}
+.grad p{margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.meta span{border:1px solid var(--line);padding:4px 12px;font-size:13px;color:var(--line);border-radius:2px}
+.book{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;background:var(--pink);color:var(--dk);font-weight:600;font-size:16px;text-decoration:none;border-radius:2px}
+.book:hover{background:#fff}.book:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.book svg{width:22px;height:22px;flex:none}
+.grad small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
+</style>
+  <article class="letter" id="letter">
+    <h2 class="dear">Dear <span id="who"></span>,</h2>
+    <p>Thank you for coming to celebrate my graduation. You didn't simply attend a party. You gave me the gift of your presence, your laughter and your precious time on a day that meant the world to me, and on top of all that you brought a gift. I am truly humbled.</p>
+    <p>Years of drawings, site visits and late nights became a degree, but what made that evening complete was looking up and seeing you there. Every building stands on its foundation. Mine was laid by people who showed up, prayed, encouraged and loved, and <span id="who2"></span>, you are part of that foundation.</p>
+    <p class="bless">May God bless you abundantly: in your home, your work, your health and every path you walk. May He return to you a hundredfold the joy you poured into my day. Mungu akubariki sana.</p>
+    <p>My family joins me in saying thank you for celebrating with us at Oak Place, Mazeras Hall. Asante sana, from the bottom of our hearts.</p>
+    <div class="sign"><small>With full and grateful hearts,</small><b>Roy and family</b><small>Graduand, The Technical University of Kenya · Class of 2026 · BTech Building Construction</small></div>
+  </article>
+  <section class="found" id="found">
+    <h3>The foundation you laid for me</h3>
+    <div class="stones">
+      <div class="stone"><b>Your presence</b><span>You showed up, and that said everything.</span></div>
+      <div class="stone"><b>Your joy</b><span>Your happiness filled the room.</span></div>
+      <div class="stone"><b>Your time</b><span>You gave me an evening of your life.</span></div>
+      <div class="stone"><b>Your gift</b><span>Thoughtful, generous, and so loved.</span></div>
+    </div>
+    <div class="acts">
+      <button class="ghost" id="again" type="button">Build it again</button>
+      <button class="ghost" id="change" type="button">Not you? Change name</button>
+    </div>
+  </section>
+  </div>
+  <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <section class="grad" id="grad">
+    <p class="tag">Sheet 2 · Proudly graduated</p>
+    <h2>A dream, built and finished</h2>
+    <p>On Tuesday, 24th November 2026, at the 16th Congregation of The Technical University of Kenya, I was admitted to the degree of Bachelor of Technology in Building Construction. I turned my tassel from right to left, and a dream I had carried for years became real.</p>
+    <p>I set out to learn how to build structures that stand strong. Along the way, God, my family and every one of you were building me. This degree is the foundation; the best is yet to be built.</p>
+    <div class="meta"><span>Class of 2026</span><span>Faculty of Engineering and the Built Environment</span><span>Construction and Property Studies</span></div>
+    <a class="book" href="e_Booklet_Nov_2026_Graduation.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>View the 16th Congregation e-booklet</a>
+    <small>Opens the official November 2026 graduation booklet (PDF).</small>
+  </section>
+  </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cols=[92,128,164,220,256,292].map(x=>`<path class="ln" pathLength="1" d="M${x} 120V234M${x+16} 120V234"/>`).join('');
+$('cols').innerHTML=cols;
+const wx=[112,148,236,272],wy=[136,170,204];
+let w='',i=0;
+for(const y of wy)for(const x of wx){w+=`<rect class="win" x="${x}" y="${y}" width="12" height="22" rx="1" style="transition-delay:${(i++)*0.12}s"/><rect class="ln" pathLength="1" x="${x}" y="${y}" width="12" height="22"/>`}
+w+=`<rect class="win" x="187" y="198" width="26" height="36" style="transition-delay:${i*0.12}s"/>`;
+$('wins').innerHTML=w;
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[];
+const clean=s=>s.replace(/\s+/g,' ').trim();
+const show=n=>{for(const k of [1,2]){$('t'+k).setAttribute('aria-selected',k===n);$('p'+k).hidden=k!==n}window.scrollTo(0,0)};
+function build(name){
+  timers.forEach(clearTimeout);timers=[];
+  $('who').textContent=name;$('who2').textContent=name;
+  const svg=$('hall');
+  svg.classList.remove('draw','lit');for(const k of ['letter','found','grad'])$(k).classList.remove('on');
+  void svg.getBoundingClientRect();
+  show(1);
+  $('gate').style.display='none';$('card').classList.add('on');
+  window.scrollTo(0,0);
+  svg.classList.add('draw');
+  const t=reduce?0:1;
+  timers.push(setTimeout(()=>svg.classList.add('lit'),2300*t));
+  timers.push(setTimeout(()=>$('letter').classList.add('on'),3200*t));
+  timers.push(setTimeout(()=>{for(const k of ['grad','found'])$(k).classList.add('on')},3800*t));
+  try{localStorage.setItem('roy-card-name',name)}catch(e){}
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=clean($('nm').value);
+  if(!n){$('err').textContent='Please type your name so the card knows who it is for.';return}
+  $('err').textContent='';build(n);
+});
+$('t1').addEventListener('click',()=>show(1));$('t2').addEventListener('click',()=>{show(2);$('grad').classList.add('on')});
+$('again').addEventListener('click',()=>build($('who').textContent));
+$('change').addEventListener('click',()=>{
+  timers.forEach(clearTimeout);
+  $('card').classList.remove('on');$('gate').style.display='';$('nm').value='';$('nm').focus();
+});
+// Personal link: add #Mary-Wanjiku to the address to prefill a name
+const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ');
+if(h)$('nm').value=clean(h);
+else{try{const s=localStorage.getItem('roy-card-name');if(s)$('nm').value=s}catch(e){}}
+}
+</script>
+</body>
+</html>
