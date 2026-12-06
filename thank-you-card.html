@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&family=Sacramento&display=swap">
 <style>
 /* Roy's graduation thank-you card: a blueprint hall that builds itself, then a personal letter */
-:root{color-scheme:dark;--bg:#b4553d;--bg2:#9e4632;--line:#fde4e4;--ink:#fff7f2;--soft:#fbd0cb;--gold:#f5b6c1;--gold2:#ffdbe1;--dk:#6b2416;--pink:#f3b4bf}
+:root{color-scheme:dark;--bg:#100d0b;--bg2:#1a1512;--line:#e6d5b0;--ink:#f8f2e6;--soft:#c9b791;--gold:#d4a94f;--gold2:#f1d48a;--dk:#141110;--wine:#a32a36;--ivory:#f7f0e3}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
-background-image:linear-gradient(rgba(255,240,236,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,236,.08) 1px,transparent 1px),linear-gradient(rgba(255,240,236,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,240,236,.035) 1px,transparent 1px);
-background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+background-image:radial-gradient(70% 50% at 50% 0%,rgba(212,169,79,.12),transparent 70%),linear-gradient(rgba(230,213,176,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(230,213,176,.05) 1px,transparent 1px),linear-gradient(rgba(230,213,176,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(230,213,176,.022) 1px,transparent 1px);
+background-size:100% 100%,80px 80px,80px 80px,16px 16px,16px 16px}
 h1,h2,.dear,.stone b,.sign b{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important}
 .hand{font-family:"Architects Daughter","Comic Sans MS",cursive}
 button,input{font:inherit}
@@ -23,20 +23,20 @@ button,input{font:inherit}
 
 <style>
 .gate{min-height:100vh;display:grid;place-items:center;padding:24px max(5vw,16px);transition:opacity .6s}
-.env{width:min(520px,100%);border:1.5px solid var(--line);padding:clamp(24px,5vw,44px);position:relative;background:var(--pink);color:var(--bg);box-shadow:0 18px 40px rgba(60,15,5,.35)}
-.env::before,.env::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #fff}
+.env{width:min(520px,100%);border:1.5px solid var(--line);padding:clamp(24px,5vw,44px);position:relative;background:var(--ivory);color:var(--dk);border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.env::before,.env::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold)}
 .env::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.env::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
-.env .tag{color:var(--bg);font-size:15px;margin:0 0 10px}
+.env .tag{color:#7a5a1c;font-size:15px;margin:0 0 10px}
 .env h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 14px;font-weight:600;text-wrap:balance}
-.env h1 em{color:#fff;font:400 1.35em/0.8 Sacramento,cursive;padding:0 .08em}
-.env p{margin:0 0 22px;color:var(--dk)}
-.env label{display:block;font-size:16px;margin-bottom:8px;color:var(--bg)}
-.env input{width:100%;font-size:22px;padding:12px 14px;min-height:52px;background:transparent;color:var(--dk);border:0;border-bottom:2px solid var(--bg);font-family:"Architects Daughter",cursive;outline:none}
-.env input:focus{border-bottom-color:#fff}.env input::placeholder{color:#b9727a}
-.btn{margin-top:22px;min-height:50px;padding:10px 26px;border:0;background:var(--bg);color:#fff;font-weight:600;font-size:19px;cursor:pointer;border-radius:2px}
-.btn:hover{background:var(--dk)}.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--line);outline-offset:3px}
-.err{color:var(--dk);font-size:15px;min-height:1.4em;margin:8px 0 0}
-.stamp{position:absolute;right:16px;top:14px;font-size:13px;color:var(--bg);transform:rotate(4deg);border:1px solid var(--bg);padding:2px 8px}
+.env h1 em{color:#b8862b;font:400 1.35em/0.8 Sacramento,cursive;padding:0 .08em}
+.env p{margin:0 0 22px;color:#3b302a}
+.env label{display:block;font-size:16px;margin-bottom:8px;color:#7a5a1c}
+.env input{width:100%;font-size:22px;padding:12px 14px;min-height:52px;background:transparent;color:var(--dk);border:0;border-bottom:2px solid #b8862b;font-family:"Architects Daughter",cursive;outline:none}
+.env input:focus{border-bottom-color:var(--wine)}.env input::placeholder{color:#a8977a}
+.btn{margin-top:22px;min-height:50px;padding:10px 26px;border:0;background:var(--dk);color:var(--gold2);font-weight:600;font-size:19px;cursor:pointer;border-radius:2px}
+.btn:hover{background:var(--wine);color:#fff}.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.err{color:var(--wine);font-size:15px;min-height:1.4em;margin:8px 0 0}
+.stamp{position:absolute;right:16px;top:14px;font-size:13px;color:#7a5a1c;transform:rotate(4deg);border:1px solid #b8862b;padding:2px 8px}
 </style>
 <section class="gate" id="gate">
   <form class="env" id="form" autocomplete="off">
@@ -67,7 +67,7 @@ button,input{font:inherit}
 @keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
 .tabs{display:flex;gap:6px;justify-content:center;margin:0 auto 22px;position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(var(--bg) 70%,transparent)}
 .tab{min-height:46px;padding:8px 22px;background:transparent;color:var(--line);border:1.5px solid var(--line);cursor:pointer;font-size:16px;border-radius:2px}
-.tab[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:var(--dk);font-weight:600}
+.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--dk);font-weight:600}
 .tab:focus-visible{outline:3px solid var(--line);outline-offset:3px}
 .panel[hidden]{display:none}
 #p2 .grad{margin-top:8px}
@@ -80,7 +80,7 @@ button,input{font:inherit}
   <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
   <div class="fig">
     <svg id="hall" viewBox="0 0 400 300" role="img" aria-label="A blueprint of a graduation hall that lights up window by window">
-      <defs><radialGradient id="g" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#ffc9d2" stop-opacity=".35"/><stop offset="1" stop-color="#ffc9d2" stop-opacity="0"/></radialGradient></defs>
+      <defs><radialGradient id="g" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#f0c766" stop-opacity=".32"/><stop offset="1" stop-color="#f0c766" stop-opacity="0"/></radialGradient></defs>
       <ellipse class="glow" cx="200" cy="170" rx="210" ry="140" fill="url(#g)"/>
       <path class="ln" pathLength="1" d="M15 272H385"/>
       <path class="ln" pathLength="1" d="M58 252H342V272H58Z"/>
@@ -104,32 +104,32 @@ button,input{font:inherit}
 <style>
 .letter{max-width:640px;margin:8px auto 0;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s}
 .letter.on{opacity:1;transform:none}
-.dear{font-size:clamp(38px,7vw,54px);line-height:1.05;color:#fff;margin:0 0 18px;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
+.dear{font-size:clamp(38px,7vw,54px);line-height:1.05;color:var(--gold2);margin:0 0 18px;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
 .letter p{margin:0 0 16px}
-.bless{border-left:3px solid var(--pink);padding:4px 0 4px 18px;font-style:italic;color:var(--gold2);font-size:18px}
-.sign{margin-top:26px}.sign b{display:block;font-size:34px;color:#fff;line-height:1.2}
+.bless{border-left:3px solid var(--wine);padding:4px 0 4px 18px;font-style:italic;color:var(--line);font-size:18px}
+.sign{margin-top:26px}.sign b{display:block;font-size:34px;color:var(--gold2);line-height:1.2}
 .sign small{color:var(--soft);font-size:14px}
 .found{max-width:760px;margin:44px auto 0;opacity:0;transition:opacity 1s .4s}.found.on{opacity:1}
 .found h3{font:400 18px "Architects Daughter",cursive;color:var(--soft);text-align:center;margin:0 0 14px}
 .stones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.stone{border:1.5px solid var(--line);padding:14px 12px;background:rgba(255,230,232,.08)}
-.stone b{display:block;color:#fff;font-size:22px;line-height:1.2;margin-bottom:4px}
+.stone{border:1.5px solid var(--line);padding:14px 12px;background:rgba(212,169,79,.06)}
+.stone b{display:block;color:var(--gold2);font-size:22px;line-height:1.2;margin-bottom:4px}
 .stone span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
 .ghost{min-height:46px;padding:8px 20px;background:transparent;color:var(--line);border:1.5px solid var(--line);cursor:pointer;font-size:17px;border-radius:2px}
-.ghost:hover{border-color:#fff;color:#fff}
+.ghost:hover{border-color:var(--gold);color:var(--gold2)}
 @media(max-width:600px){.stones{grid-template-columns:repeat(2,minmax(0,1fr))}body{font-size:18px}}
-.grad{max-width:680px;margin:56px auto 0;border:1.5px solid var(--line);padding:clamp(22px,4vw,40px);position:relative;opacity:0;transition:opacity 1s .2s;background:rgba(120,40,25,.25)}
+.grad{max-width:680px;margin:56px auto 0;border:1.5px solid var(--line);padding:clamp(22px,4vw,40px);position:relative;opacity:0;transition:opacity 1s .2s;background:rgba(212,169,79,.05)}
 .grad.on{opacity:1}
-.grad::before,.grad::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--pink)}
+.grad::before,.grad::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--gold)}
 .grad::before{top:-8px;left:-8px;border-right:0;border-bottom:0}.grad::after{bottom:-8px;right:-8px;border-left:0;border-top:0}
 .grad .tag{font:400 16px "Architects Daughter",cursive;color:var(--soft);margin:0 0 6px}
-.grad h2{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 14px;color:#fff;text-wrap:balance}
+.grad h2{font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0 0 14px;color:var(--gold2);text-wrap:balance}
 .grad p{margin:0 0 14px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
 .meta span{border:1px solid var(--line);padding:4px 12px;font-size:13px;color:var(--line);border-radius:2px}
-.book{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;background:var(--pink);color:var(--dk);font-weight:600;font-size:16px;text-decoration:none;border-radius:2px}
-.book:hover{background:#fff}.book:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+.book{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 22px;background:var(--gold);color:var(--dk);font-weight:600;font-size:16px;text-decoration:none;border-radius:2px}
+.book:hover{background:var(--gold2)}.book:focus-visible{outline:3px solid var(--line);outline-offset:3px}
 .book svg{width:22px;height:22px;flex:none}
 .grad small{display:block;margin-top:10px;color:var(--soft);font-size:13px}
 </style>
