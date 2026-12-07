@@ -150,9 +150,6 @@ button,input{font:inherit}
       <div class="stone"><b>Your time</b><span>Thank you for giving me an evening of your life.</span></div>
       <div class="stone"><b>Your gift</b><span>Thank you for your thoughtful, generous gift.</span></div>
     </div>
-    <div class="acts">
-      <button class="ghost" id="change" type="button">Not you? Change name</button>
-    </div>
   </section>
   </div>
   <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -206,10 +203,6 @@ $('form').addEventListener('submit',e=>{
   $('err').textContent='';build(n);
 });
 $('t1').addEventListener('click',()=>show(1));$('t2').addEventListener('click',()=>{show(2);$('grad').classList.add('on')});
-$('change').addEventListener('click',()=>{
-  timers.forEach(clearTimeout);
-  $('card').classList.remove('on');$('gate').style.display='';$('nm').value='';$('nm').focus();
-});
 // Personal link: add #Mary-Wanjiku to the address to prefill a name
 const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ');
 if(h)$('nm').value=clean(h);
