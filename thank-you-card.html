@@ -151,7 +151,6 @@ button,input{font:inherit}
       <div class="stone"><b>Your gift</b><span>Thank you for your thoughtful, generous gift.</span></div>
     </div>
     <div class="acts">
-      <button class="ghost" id="again" type="button">Build it again</button>
       <button class="ghost" id="change" type="button">Not you? Change name</button>
     </div>
   </section>
@@ -207,7 +206,6 @@ $('form').addEventListener('submit',e=>{
   $('err').textContent='';build(n);
 });
 $('t1').addEventListener('click',()=>show(1));$('t2').addEventListener('click',()=>{show(2);$('grad').classList.add('on')});
-$('again').addEventListener('click',()=>build($('who').textContent));
 $('change').addEventListener('click',()=>{
   timers.forEach(clearTimeout);
   $('card').classList.remove('on');$('gate').style.display='';$('nm').value='';$('nm').focus();
